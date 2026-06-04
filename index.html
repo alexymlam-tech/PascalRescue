@@ -32,10 +32,29 @@
         }
         .leader-entry {
             display: flex;
-            justify-content: space-between;
-            padding: 8px;
+            flex-direction: column;
+            padding: 12px 8px;
             border-bottom: 1px solid rgba(0, 170, 255, 0.2);
+        }
+        .leader-main {
+            display: flex;
+            justify-content: space-between;
             font-size: 1.1em;
+            font-weight: bold;
+        }
+        .leader-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #00aaff;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+        .leader-badges {
+            font-size: 0.75em;
+            color: #ffd700;
+            margin-top: 4px;
+            font-style: italic;
         }
         .leader-entry span:first-child { color: var(--math-gold); }
     </style>
@@ -50,6 +69,9 @@
             </div>
             <div id="stats">
                 <div class="stat-box">Score: <span id="current-score">0</span></div>
+                <div class="stat-box" id="lives-container" style="border-color:#ff4444;">
+                    HP: <span id="lives-display">❤️❤️❤️</span>
+                </div>
                 <div class="stat-box">Teachers: <span id="teacher-count">0</span>/5</div>
                 <div class="stat-box">Progress: <span id="overall-progress">0%</span></div>
                 <button id="view-leaderboard" class="stat-box" style="cursor:pointer; background:rgba(255,215,0,0.2)">🏆 TOP 10</button>
@@ -138,10 +160,11 @@
                 <div id="room-header">
                     <span id="room-name">Room</span> - <span id="battle-phase">Stage 1</span>
                     <span id="timer-box" class="hidden"> | ⏱️ <span id="time-left">60</span>s</span>
-                    <span id="lives-display" style="color:#ff4444; margin-left:15px; font-size:1.2em;">❤️❤️❤️</span>
                 </div>
-                <div class="hp-bar-container">
-                    <div id="enemy-hp" class="hp-bar"></div>
+                <div style="display:flex; align-items:center; gap:15px; margin-top:10px;">
+                    <div class="hp-bar-container" style="flex-grow:1; margin-top:0;">
+                        <div id="enemy-hp" class="hp-bar"></div>
+                    </div>
                 </div>
             </div>
             <div class="visual-area">
